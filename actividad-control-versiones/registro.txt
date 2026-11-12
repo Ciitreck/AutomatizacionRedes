@@ -1,0 +1,7 @@
+ACTIVIDAD: SISTEMA DE CONTROL DE VERSIONES
+
+Versión 1
+El control de versiones permite registrar los cambios realizados
+en los archivos de un proyecto de software.
+
+Equipo: José Emilio Montes Villarreal, Carlos Cobos Hernandez, Erik Osiel CAmarillo Espinoza
