@@ -5,3 +5,8 @@ El control de versiones permite registrar los cambios realizados
 en los archivos de un proyecto de software.
 
 Equipo: José Emilio Montes Villarreal, Carlos Cobos Hernandez, Erik Osiel CAmarillo Espinoza
+
+Versión 2
+Git permite conservar un historial de cambios y recuperar
+versiones anteriores de los archivos.
+
