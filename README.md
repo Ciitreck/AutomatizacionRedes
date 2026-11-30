@@ -117,6 +117,15 @@ Documentación: [docs/practica-05](docs/practica-05/README.md)
 
 Próximo paso: Cambiar Telnet por SSH con Netmiko y configurar varios routers desde una lista.
 
+### Práctica 6
+Más scripts en Python para la automatización de redes.
+Estado: Completada.
+Descripción: Se construyeron tres topologías en GNS3 (dos routers, una LAN y dos redes interconectadas) y un script de Python para cada una, que se conecta por Telnet, configura los routers FRRouting y consulta el resultado. Como `telnetlib` ya no existe desde Python 3.13, se usa un cliente Telnet propio hecho con `socket`.
+Código: [src/practica_06](src/practica_06)
+Documentación: [docs/practica-06](docs/practica-06/README.md)
+
+Próximo paso: Cambiar Telnet por SSH con Netmiko.
+
 ## 📄 Licencia
 
 Este proyecto está bajo la licencia [MIT](LICENSE).
