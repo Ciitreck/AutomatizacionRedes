@@ -1,0 +1,7 @@
+<dispositivo>
+    <id>1</id>
+    <nombre>CiscoIOSv15.9(3)M6-1</nombre>
+    <tipo>Router</tipo>
+    <ip>10.1.1.1</ip>
+    <estado>Activo</estado>
+</dispositivo>
