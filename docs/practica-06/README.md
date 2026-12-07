@@ -119,7 +119,7 @@ wsl python3 src/practica_06/topologia_3_dos_redes.py
 
 ## Evidencias
 
-> Las imágenes de consola son la salida real de cada terminal convertida a imagen. No muestran contraseñas. Las capturas de topología son de la interfaz web de GNS3.
+> Las capturas "VS Code" son de la terminal de Visual Studio Code, recortadas. Las demás imágenes de consola son la salida real de cada terminal convertida a imagen. No muestran contraseñas. Las capturas de topología son de la interfaz web de GNS3.
 
 ### Topología 1
 
@@ -139,6 +139,10 @@ wsl python3 src/practica_06/topologia_3_dos_redes.py
 ![R1](evidencias/topologia-1/06-r1.png)
 ![R2](evidencias/topologia-1/07-r2.png)
 
+**VS Code:** el mismo script ejecutado desde la terminal de Visual Studio Code.
+![VS Code R1](evidencias/topologia-1/08-vscode-r1.png)
+![VS Code R2](evidencias/topologia-1/09-vscode-r2.png)
+
 ### Topología 2
 
 **Prueba manual de los comandos** (se deshizo después):
@@ -157,6 +161,9 @@ wsl python3 src/practica_06/topologia_3_dos_redes.py
 ![R1](evidencias/topologia-2/06-r1.png)
 ![PC1](evidencias/topologia-2/07-pc1.png)
 
+**VS Code:** el mismo script ejecutado desde la terminal de Visual Studio Code.
+![VS Code](evidencias/topologia-2/08-vscode.png)
+
 ### Topología 3
 
 **Prueba manual de los comandos** (se deshizo después):
@@ -174,6 +181,9 @@ wsl python3 src/practica_06/topologia_3_dos_redes.py
 **Comprobación:** las dos LAN aparecen como rutas conectadas (`C`) y `traceroute` muestra que el tráfico de PC1 a PC2 pasa por R1.
 ![R1](evidencias/topologia-3/06-r1.png)
 ![PC1](evidencias/topologia-3/07-pc1.png)
+
+**VS Code:** el mismo script ejecutado desde la terminal de Visual Studio Code.
+![VS Code](evidencias/topologia-3/08-vscode.png)
 
 ### Manejo de errores
 
@@ -207,6 +217,7 @@ Contraseña incorrecta, IP sin equipo y comando inválido: el script explica el 
 | GNS3 no abría los proyectos: *"NAT interface virbr0 is missing"* | Tras reiniciar WSL, la red `default` de libvirt quedó inactiva | `virsh -c qemu:///system net-start default` |
 | Los nodos se apagaban solos | WSL se apaga cuando no hay ninguna terminal abierta | Mantener una terminal de WSL abierta durante la práctica |
 | El contenedor de R1 (T1) se detuvo (código 130) al escribir `exit` en su consola | No se identificó con certeza | Se inició de nuevo el nodo. Para abrir una sesión nueva, conviene reiniciar el nodo desde GNS3 |
+| En VS Code, el script de la topología 3 rechazó el acceso | Se escribió el usuario `automatizacion` en lugar de `automatiza` | Se ejecutó de nuevo con el usuario correcto y terminó sin errores |
 | El servidor no tiene VPCS | No está instalado en Ubuntu | PC con contenedores Alpine Linux |
 
 Evidencia del primer intento de la topología 1, en el que el nombre no se guardó:
