@@ -1,23 +1,30 @@
 [
-  {
-    "id": 1,
-    "nombre": "CiscoIOSv15.9(3)M6-1",
-    "tipo": "router",
-    "ip": "10.1.1.1",
-    "estado": "Activo"
-  },
-  {
-    "id": 2,
-    "nombre": "CiscoIOSv15.9(3)M6-2",
-    "tipo": "router",
-    "ip": "10.1.1.2",
-    "estado": "Activo"
-  },
-  {
-    "id": 3,
-    "nombre": "CiscoIOSvL215.2(20200924:215240)-1",
-    "tipo": "Switch",
-    "ip": "10.1.1.3",
-    "estado": "Activo"
-  }
+    {
+        "id": 1,
+        "nombre": "CiscoIOSv15.9(3)M6-1",
+        "tipo": "router",
+        "ip": "10.1.1.1",
+        "estado": "Activo"
+    },
+    {
+        "id": 2,
+        "nombre": "CiscoIOSv15.9(3)M6-2",
+        "tipo": "router",
+        "ip": "10.1.1.2",
+        "estado": "Activo"
+    },
+    {
+        "id": 3,
+        "nombre": "CiscoIOSvL215.2(20200924:215240)-1",
+        "tipo": "Switch",
+        "ip": "10.1.1.3",
+        "estado": "Activo"
+    },
+    {
+        "id": 4,
+        "nombre": "Router-R3",
+        "tipo": "Router",
+        "ip": "192.168.1.5",
+        "estado": "Inactivo"
+    }
 ]
