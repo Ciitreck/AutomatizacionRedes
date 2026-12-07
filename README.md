@@ -11,19 +11,29 @@ Proyecto de práctica para documentar, paso a paso, la configuración de un ento
 - [VMware Workstation Pro](https://www.vmware.com/) y GNS3 GUI / GNS3 VM
 - Cuenta de [GitHub](https://github.com/)
 
+Las bibliotecas de Python del proyecto (Flask y sus dependencias) están en [`requirements.txt`](requirements.txt). Con el entorno virtual activo se instalan con:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
 ## 🚀 Hola Mundo
 
 El punto de partida del proyecto es [`main.py`](src/main.py), un script mínimo que imprime un saludo por consola:
 
 ```python
 #   My first Hello World
-print("Hello World!")
+def helloWorld():
+    print("Hello World!")
+
+if __name__ == "__main__":
+    helloWorld()
 ```
 
-Para ejecutarlo:
+Para ejecutarlo desde la raíz del repositorio:
 
 ```bash
-python main.py
+python src/main.py
 ```
 
 Este pequeño script sirve como prueba de humo: si se ejecuta sin errores, confirma que Python está bien instalado, que el entorno virtual quedó activo y que el editor está correctamente configurado para correr código.
@@ -54,7 +64,7 @@ En conjunto, estas capturas trazan la ruta completa: **revisar el sistema → in
 
 ## 🐳 Ejecutar con Docker
 
-El proyecto incluye un [`Dockerfile`](Dockerfile) basado en `python:3.9.6-slim` para correr el script sin instalar Python localmente. Primero se construye la imagen (`build`) y después se levanta el contenedor (`run`).
+El proyecto incluye un [`Dockerfile`](Dockerfile) basado en `python:3.14-slim` para correr el script sin instalar Python localmente. Primero se construye la imagen (`build`) y después se levanta el contenedor (`run`).
 
 ### Linux / macOS (con `make`)
 
@@ -117,6 +127,12 @@ Documentación: [docs/practica-05](docs/practica-05/README.md)
 
 Próximo paso: Cambiar Telnet por SSH con Netmiko y configurar varios routers desde una lista.
 
+### Actividad: Sistema de control de versiones
+Uso de Git para registrar los cambios de un archivo.
+Estado: Completada.
+Descripción: Se creó un archivo de texto y se modificó en tres versiones, cada una en su propio commit, sobre qué es el control de versiones, para qué sirve Git y para qué sirven las ramas.
+Documentación: [actividad-control-versiones/registro.txt](actividad-control-versiones/registro.txt)
+
 ### Práctica 6
 Más scripts en Python para la automatización de redes.
 Estado: Completada.
@@ -125,6 +141,24 @@ Código: [src/practica_06](src/practica_06)
 Documentación: [docs/practica-06](docs/practica-06/README.md)
 
 Próximo paso: Cambiar Telnet por SSH con Netmiko.
+
+### Práctica 7-8
+Gestión de datos, diseño de una API REST y pruebas unitarias.
+Estado: Completada.
+Descripción: La información de los dispositivos de la topología de GNS3 se guardó en `data/dispositivos.json` y se comparó con YAML y XML. Se escribieron funciones para leer, buscar y validar dispositivos, con 8 pruebas unitarias en `unittest`, y se diseñaron los endpoints de la API REST.
+Código: [src/gestion_datos.py](src/gestion_datos.py) · Pruebas: [tests/test_gestion_datos.py](tests/test_gestion_datos.py)
+Documentación: [docs/practica-07](docs/practica-07/README.md)
+
+Próximo paso: Programar la API REST con Flask.
+
+### Práctica 9-10
+Desarrollo de una API REST con Flask para la gestión de dispositivos de red.
+Estado: Completada.
+Descripción: Se programó la API diseñada en la Práctica 7-8. Permite consultar, registrar, actualizar y eliminar dispositivos (CRUD) con los métodos GET, POST, PUT y DELETE, valida los datos recibidos y guarda cada cambio en `data/dispositivos.json`. Se ejecuta con `python src/api/app.py` en `http://127.0.0.1:5000`.
+Código: [src/api/app.py](src/api/app.py)
+Documentación: [docs/practica-09](docs/practica-09/README.md)
+
+Próximo paso: Probar la API con Postman (Práctica 11-12).
 
 ## 📄 Licencia
 
