@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 from flask import Flask, jsonify, request
+from werkzeug.exceptions import BadRequest
 
 app = Flask(__name__)
 
@@ -46,7 +47,7 @@ def validar_datos(datos):
         if campo not in datos:
             return f"Falta el campo obligatorio: {campo}"
         if not isinstance(datos[campo], str) or not datos[campo].strip():
-            return f"El campo {campo} no puede estar vacío"
+            return f"El campo '{campo}' no puede estar vacío"
     return None
 
 
@@ -73,17 +74,28 @@ def obtener_dispositivo(id):
         if dispositivo["id"] == id:
             return jsonify(dispositivo), 200
     return jsonify({
-        "error": "Dispositivo no encontrado"
+        "error": "Dispositivo no encontrado",
+        "mensaje": f"No existe un dispositivo con el identificador {id}"
     }), 404
 
 
 # CREATE: registrar un nuevo dispositivo
 @app.route("/api/dispositivos", methods=["POST"])
 def agregar_dispositivo():
-    nuevo = request.get_json(silent=True)
+    try:
+        nuevo = request.get_json()
+    except BadRequest:
+        return jsonify({
+            "error": "JSON inválido",
+            "mensaje": "El formato de los datos enviados es incorrecto"
+        }), 400
+
     error = validar_datos(nuevo)
     if error:
-        return jsonify({"error": error}), 400
+        return jsonify({
+            "error": "Solicitud incorrecta",
+            "mensaje": error
+        }), 400
 
     dispositivos = cargar_dispositivos()
     registro = {
@@ -102,10 +114,20 @@ def agregar_dispositivo():
 # UPDATE: actualizar la información de un dispositivo
 @app.route("/api/dispositivos/<int:id>", methods=["PUT"])
 def actualizar_dispositivo(id):
-    datos = request.get_json(silent=True)
+    try:
+        datos = request.get_json()
+    except BadRequest:
+        return jsonify({
+            "error": "JSON inválido",
+            "mensaje": "El formato de los datos enviados es incorrecto"
+        }), 400
+
     error = validar_datos(datos)
     if error:
-        return jsonify({"error": error}), 400
+        return jsonify({
+            "error": "Solicitud incorrecta",
+            "mensaje": error
+        }), 400
 
     dispositivos = cargar_dispositivos()
     for dispositivo in dispositivos:
@@ -118,7 +140,8 @@ def actualizar_dispositivo(id):
                 "dispositivo": dispositivo
             }), 200
     return jsonify({
-        "error": "Dispositivo no encontrado"
+        "error": "Dispositivo no encontrado",
+        "mensaje": f"No existe un dispositivo con el identificador {id}"
     }), 404
 
 
@@ -134,8 +157,26 @@ def eliminar_dispositivo(id):
                 "mensaje": "Dispositivo eliminado correctamente"
             }), 200
     return jsonify({
-        "error": "Dispositivo no encontrado"
+        "error": "Dispositivo no encontrado",
+        "mensaje": f"No existe un dispositivo con el identificador {id}"
     }), 404
+
+
+# --- MANEJADORES DE ERRORES HTTP ---
+@app.errorhandler(404)
+def recurso_no_encontrado(e):
+    return jsonify({
+        "error": "Recurso no encontrado",
+        "mensaje": "La ruta o el recurso solicitado no existe en la API"
+    }), 404
+
+
+@app.errorhandler(405)
+def metodo_no_permitido(e):
+    return jsonify({
+        "error": "Método no permitido",
+        "mensaje": "El método HTTP utilizado no está permitido en este endpoint"
+    }), 405
 
 
 if __name__ == "__main__":

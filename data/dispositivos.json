@@ -21,10 +21,10 @@
         "estado": "Activo"
     },
     {
-        "id": 4,
+        "id": 5,
         "nombre": "Router-R3",
         "tipo": "Router",
-        "ip": "192.168.1.5",
-        "estado": "Inactivo"
+        "ip": "10.1.1.4",
+        "estado": "Activo"
     }
 ]
